@@ -16,6 +16,8 @@ Products I designed, built and launched, plus dashboard case studies.
 
 ## Dashboards
 
+On their own page: [inesa07.github.io/portfolio/dashboards.html](https://inesa07.github.io/portfolio/dashboards.html)
+
 - **Casino bonus campaign performance**: ROI of bonus campaigns across partner casinos (Google Sheets, Looker Studio, sample data)
 - **Online store sales performance**: revenue, margin, channels and categories (sample data)
 
@@ -24,4 +26,4 @@ Products I designed, built and launched, plus dashboard case studies.
 - **Webcam vision prototype** (Python, YOLOv8): emotions, gestures, tiredness and posture; the idea that became Lumen
 - **[iChat](https://github.com/Inesa07/iChat)**: real-time chat with Node.js, Express, Socket.io and PostgreSQL
 
-The site is `index.html`; images live in `assets/`.
+The site is `index.html` (products) and `dashboards.html` (dashboards); images live in `assets/`.

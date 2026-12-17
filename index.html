@@ -227,6 +227,14 @@
   #dashboards .tools { margin-top: 56px; }
   .closing ol a { color: inherit; }
   @media (max-width: 900px) { .minis, .xp { grid-template-columns: minmax(0, 1fr); } }
+  .dash-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: center; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow); transition: transform .15s; }
+  .dash-card:hover { transform: translateY(-2px); }
+  .dash-card h2 { font-size: clamp(24px, 2.8vw, 32px); font-weight: 700; margin-top: 10px; }
+  .dash-card p:not(.eyebrow) { color: var(--muted); margin: 14px 0 24px; }
+  .dash-pic img { display: block; width: 100%; height: auto; }
+  .back { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; }
+  @media (max-width: 900px) { .dash-card { grid-template-columns: minmax(0, 1fr); padding: 24px; } }
 </style>
 
 </head>
@@ -239,7 +247,7 @@
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#products">Products</a>
-      <a href="#dashboards">Dashboards</a>
+      <a href="dashboards.html">Dashboards</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
     </nav>
@@ -457,92 +465,17 @@
     </div>
   </section>
 
-  <section class="block" id="dashboards" aria-labelledby="work-title">
+  <section class="block" id="dashboards" aria-labelledby="dash-title">
     <div class="inner">
-      <div class="section-head">
-        <p class="eyebrow">Dashboards &amp; reporting</p>
-        <h2 id="work-title">Two dashboards, two business questions</h2>
-        <p>Both built on realistic sample data, the way I would for a client: from the question, to clean data, to a page a manager can read in a minute.</p>
-      </div>
-      <article class="case" id="casino">
-        <div class="case-text">
-          <div>
-            <p class="eyebrow">iGaming · Campaign ROI</p>
-            <h3>Casino bonus campaign performance</h3>
-          </div>
-          <p class="brief">A promotions team runs bonus campaigns across 8 partner casinos and needs to know which ones earn back their cost.</p>
-          <div>
-            <p class="label">Questions it answers</p>
-            <ul class="qs">
-              <li>Are bonuses paying back every month?</li>
-              <li>Which bonus types bring the best return?</li>
-              <li>Which partners deserve more budget?</li>
-            </ul>
-          </div>
-          <div class="results">
-            <div class="result good"><b>92%</b><span>ROI on tournaments</span></div>
-            <div class="result"><b>18%</b><span>ROI on free chips</span></div>
-            <div class="result good"><b>6 of 6</b><span>months GGR beat bonus cost</span></div>
-          </div>
-          <ul class="tags" aria-label="Metrics used"><li>GGR</li><li>Bonus cost</li><li>ROI</li><li>Take-up rate</li><li>30-day retention</li></ul>
-          <p class="note">94 campaigns · May – Oct 2026 · sample data</p>
+      <a class="dash-card" href="dashboards.html">
+        <div>
+          <p class="eyebrow">Dashboards &amp; reporting</p>
+          <h2 id="dash-title">Two dashboards, two business questions</h2>
+          <p>Casino bonus campaign ROI and online store sales, built in Google Sheets and Looker Studio on realistic sample data.</p>
+          <span class="btn btn-primary">See the dashboards →</span>
         </div>
-        <div class="viewer" data-viewer>
-          <button class="stage" type="button" aria-label="Open this page larger">
-            <span class="frame" style="display:block">
-              <span class="frame-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-cap-file>Overview</span></span>
-              <img alt="" src="assets/dashboards/casino-overview.jpg">
-            </span>
-          </button>
-          <div class="caption"><b data-cap-title>Overview</b><span data-cap-text>KPIs, monthly trend, ROI by bonus type and partner leaderboard</span></div>
-          <div class="thumbs" role="group" aria-label="Pages of this dashboard">
-            <button type="button" aria-current="true" data-title="Overview" data-text="KPIs, monthly trend, ROI by bonus type and partner leaderboard"><img alt="" src="assets/dashboards/casino-overview.jpg"><small>Overview</small></button>
-            <button type="button" aria-current="false" data-title="Monthly payback" data-text="GGR vs bonus cost by month, with campaign ROI"><img alt="" src="assets/dashboards/casino-payback.jpg"><small>Monthly payback</small></button>
-            <button type="button" aria-current="false" data-title="Bonus types" data-text="ROI, take-up rate and 30-day retention by campaign type"><img alt="" src="assets/dashboards/casino-types.jpg"><small>Bonus types</small></button>
-            <button type="button" aria-current="false" data-title="Partners" data-text="ROI vs retention per partner casino, with a leaderboard"><img alt="" src="assets/dashboards/casino-partners.jpg"><small>Partners</small></button>
-          </div>
-        </div>
-      </article>
-      <article class="case" id="ecommerce">
-        <div class="case-text">
-          <div>
-            <p class="eyebrow">E-commerce · Sales &amp; marketing</p>
-            <h3>Online store sales performance</h3>
-          </div>
-          <p class="brief">An online store with 5 marketing channels and 5 product categories wants to grow revenue without losing margin.</p>
-          <div>
-            <p class="label">Questions it answers</p>
-            <ul class="qs">
-              <li>Is revenue growth also profitable?</li>
-              <li>Which channels bring buyers?</li>
-              <li>Which categories actually make money?</li>
-            </ul>
-          </div>
-          <div class="results">
-            <div class="result good"><b>5.1%</b><span>email conversion vs 1.7% social</span></div>
-            <div class="result good"><b>54%</b><span>margin on Beauty</span></div>
-            <div class="result"><b>+69%</b><span>monthly revenue, Jan to Oct</span></div>
-          </div>
-          <ul class="tags" aria-label="Metrics used"><li>Revenue</li><li>Gross margin</li><li>AOV</li><li>Conversion rate</li><li>Return rate</li></ul>
-          <p class="note">250 data rows · Jan – Oct 2026 · sample data</p>
-        </div>
-        <div class="viewer" data-viewer>
-          <button class="stage" type="button" aria-label="Open this page larger">
-            <span class="frame" style="display:block">
-              <span class="frame-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-cap-file>Overview</span></span>
-              <img alt="" src="assets/dashboards/shop-overview.jpg">
-            </span>
-          </button>
-          <div class="caption"><b data-cap-title>Overview</b><span data-cap-text>Revenue, orders, AOV, conversion and margin in one view</span></div>
-          <div class="thumbs" role="group" aria-label="Pages of this dashboard">
-            <button type="button" aria-current="true" data-title="Overview" data-text="Revenue, orders, AOV, conversion and margin in one view"><img alt="" src="assets/dashboards/shop-overview.jpg"><small>Overview</small></button>
-            <button type="button" aria-current="false" data-title="Profit trend" data-text="Monthly revenue and gross profit, with margin"><img alt="" src="assets/dashboards/shop-profit.jpg"><small>Profit trend</small></button>
-            <button type="button" aria-current="false" data-title="Channels" data-text="Conversion rate, orders and new customers by channel"><img alt="" src="assets/dashboards/shop-channels.jpg"><small>Channels</small></button>
-            <button type="button" aria-current="false" data-title="Categories" data-text="Revenue, margin and return rate by product category"><img alt="" src="assets/dashboards/shop-categories.jpg"><small>Categories</small></button>
-          </div>
-        </div>
-      </article>
-      <ul class="tools" aria-label="Dashboard tools"><li>Google Sheets</li><li>Looker Studio</li><li>Microsoft Excel</li><li>SQL</li><li>Python</li></ul>
+        <span class="frame dash-pic"><img alt="Casino bonus campaign dashboard" src="assets/dashboards/casino-overview.jpg"></span>
+      </a>
     </div>
   </section>
 
@@ -621,7 +554,7 @@
 <footer>
   <div class="inner">
     <span>Inesa S. · Product builder</span>
-    <span>Dashboards shown use sample data.</span>
+    <span><a href="dashboards.html">Dashboards</a> use sample data.</span>
   </div>
 </footer>
 

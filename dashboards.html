@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Inesa S. - dashboard case studies in Google Sheets and Looker Studio: casino bonus campaign ROI and online store sales performance.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Inesa S. · Dashboards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  /* Layout: sticky bar, split hero with a framed live dashboard, then case studies as report spreads, process, services, closing band */
+  :root {
+    --bg: #EEF2F8;
+    --bg-deep: #E2E9F4;
+    --surface: #FFFFFF;
+    --ink: #18202E;
+    --muted: #5B6578;
+    --line: #D5DDEA;
+    --accent: #3A6FD8;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #DDE7FA;
+    --good: #18875A;
+    --warm: #E89A2C;
+    --shadow: 0 1px 2px rgba(24, 40, 70, .06), 0 18px 40px -18px rgba(24, 40, 70, .28);
+    --display: "Sora", "Segoe UI", system-ui, sans-serif;
+    --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F141D; --bg-deep: #141B27; --surface: #18202D; --ink: #E7ECF5; --muted: #9AA4B7; --line: #2A3445;
+      --accent: #7FA4F2; --accent-ink: #0F141D; --accent-soft: #1F2C44; --good: #5CC796; --warm: #F0B25C;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 18px 40px -18px rgba(0,0,0,.6); color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F141D; --bg-deep: #141B27; --surface: #18202D; --ink: #E7ECF5; --muted: #9AA4B7; --line: #2A3445;
+    --accent: #7FA4F2; --accent-ink: #0F141D; --accent-soft: #1F2C44; --good: #5CC796; --warm: #F0B25C;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 18px 40px -18px rgba(0,0,0,.6); color-scheme: dark;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+  .inner { max-width: 1120px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -.015em; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; }
+  li { list-style: none; }
+  a { color: inherit; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 600; font-size: 15px; text-decoration: none;
+    padding: 12px 20px; border-radius: 999px; border: 1px solid transparent; transition: transform .15s, background .15s; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-ghost { border-color: var(--line); background: var(--surface); }
+  .btn:hover { transform: translateY(-1px); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* top bar */
+  .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar .inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; text-decoration: none; }
+  .mark { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); display: grid; place-items: center; }
+  .mark svg { width: 20px; height: 20px; }
+  .nav { display: flex; gap: 22px; font-size: 15.5px; }
+  .nav a { text-decoration: none; color: var(--muted); }
+  .nav a:hover { color: var(--ink); }
+
+  /* hero */
+  .hero { background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%); border-bottom: 1px solid var(--line); }
+  .hero .inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; padding-block: 64px 72px; }
+  .hero h1 { font-size: clamp(36px, 4.6vw, 54px); font-weight: 700; margin-top: 14px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lede { margin-top: 20px; color: var(--muted); font-size: 19px; max-width: 46ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .avail { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--muted); margin-top: 22px; }
+  .avail i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 4px color-mix(in srgb, var(--good) 22%, transparent); }
+
+  .frame { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .frame-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--bg-deep); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .frame-top span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .frame img { display: block; width: 100%; height: auto; }
+  .showcase { position: relative; }
+  .chip { position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+    padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .chip b { font-family: var(--display); font-size: 22px; line-height: 1; }
+  .chip span { font-size: 13px; color: var(--muted); }
+  .chip-a { left: -22px; bottom: 28px; }
+  .chip-a b { color: var(--good); }
+  .chip-b { right: -18px; top: 70px; }
+
+  /* numbers strip */
+  .strip { border-bottom: 1px solid var(--line); background: var(--surface); }
+  .strip ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .strip li { padding-block: 22px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); padding-left: 22px; }
+  .strip li:first-child { border-left: 0; padding-left: 0; }
+  .strip b { font-family: var(--display); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .strip span { color: var(--muted); font-size: 15px; }
+
+  section.block { padding-block: 88px 0; }
+  .section-head { display: flex; flex-direction: column; gap: 10px; max-width: 640px; margin-bottom: 36px; }
+  .section-head h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 700; }
+  .section-head p { color: var(--muted); font-size: 18px; }
+
+  /* case studies */
+  .case { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: 40px; align-items: start; }
+  .case + .case { margin-top: 80px; padding-top: 80px; border-top: 1px solid var(--line); }
+  .case-text { display: flex; flex-direction: column; gap: 22px; position: sticky; top: 90px; }
+  .case-text h3 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; margin-top: 8px; }
+  .case-text .brief { color: var(--muted); }
+  .label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .qs li { display: flex; gap: 10px; padding-block: 7px; border-bottom: 1px solid var(--line); }
+  .qs li:last-child { border-bottom: 0; }
+  .qs li::before { content: "→"; color: var(--accent); font-weight: 600; }
+  .results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .result { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .result b { font-family: var(--display); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .result.good b { color: var(--good); }
+  .result span { font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); }
+  .note { font-size: 14px; color: var(--muted); }
+
+  .viewer { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .stage { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: zoom-in; text-align: left; }
+  .caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-inline: 2px; }
+  .caption b { font-family: var(--display); font-weight: 600; font-size: 16px; }
+  .caption span { color: var(--muted); font-size: 15px; }
+  .thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .thumbs button { border: 2px solid var(--line); border-radius: 10px; padding: 0; overflow: hidden; background: var(--surface); cursor: pointer;
+    display: flex; flex-direction: column; text-align: left; transition: border-color .2s, transform .15s; }
+  .thumbs button:hover { transform: translateY(-2px); }
+  .thumbs button[aria-current="true"] { border-color: var(--accent); }
+  .thumbs img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+  .thumbs small { font-size: 12.5px; padding: 6px 8px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .thumbs button[aria-current="true"] small { color: var(--ink); font-weight: 600; }
+
+  /* process */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: step; border-top: 2px solid var(--ink); }
+  .steps li { padding: 22px 22px 0 0; display: flex; flex-direction: column; gap: 8px; counter-increment: step; }
+  .steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--mono); font-size: 13px; color: var(--accent); }
+  .steps h3 { font-size: 19px; font-weight: 600; }
+  .steps p { color: var(--muted); font-size: 16px; }
+
+  /* services */
+  .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .service { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+  .service svg { width: 40px; height: 40px; }
+  .service h3 { font-size: 19px; font-weight: 600; }
+  .service p { color: var(--muted); font-size: 16px; }
+  .service ul { display: flex; flex-direction: column; gap: 4px; font-size: 15px; margin-top: 4px; }
+  .service li::before { content: "✓  "; color: var(--good); font-weight: 600; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .tools li { font-family: var(--mono); font-size: 13px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+
+  /* closing */
+  .closing { margin-top: 96px; background: var(--ink); color: var(--bg); }
+  .closing .inner { padding-block: 64px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+  .closing h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; color: var(--bg); }
+  .closing p { color: color-mix(in srgb, var(--bg) 72%, var(--ink)); margin-top: 12px; font-size: 18px; }
+  .closing ol { margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: c; }
+  .closing ol li { counter-increment: c; display: flex; gap: 12px; align-items: baseline; font-size: 16.5px; }
+  .closing ol li::before { content: counter(c); font-family: var(--mono); font-size: 12px; width: 24px; height: 24px; border-radius: 50%; flex: none;
+    display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--bg) 40%, var(--ink)); }
+  footer .inner { padding-block: 22px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 14.5px; }
+
+  /* lightbox */
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(8, 12, 20, .9); display: flex; align-items: center; justify-content: center;
+    padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+  .lightbox button { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(14px + env(safe-area-inset-right, 0px));
+    font-family: var(--display); font-size: 14px; font-weight: 600; background: #FFFFFF; color: #18202E; border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .showcase { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .chip-a { animation: rise .7s .25s cubic-bezier(.2,.7,.2,1) both; }
+    .chip-b { animation: rise .7s .4s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+  @media (max-width: 900px) {
+    .hero .inner, .case, .closing .inner { grid-template-columns: minmax(0, 1fr); }
+    .case-text { position: static; }
+    .services { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+    .chip-a { left: 10px; bottom: -18px; }
+    .chip-b { right: 10px; top: 54px; }
+  }
+  @media (max-width: 600px) {
+    .nav { display: none; }
+    .hero .inner { padding-block: 40px 56px; gap: 36px; }
+    .strip ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .strip li:nth-child(3) { border-left: 0; padding-left: 0; }
+    .strip li { padding-block: 16px; }
+    .results { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    section.block { padding-block: 64px 0; }
+    .thumbs { gap: 6px; }
+    .thumbs small { display: none; }
+    .chip { padding: 8px 10px; }
+    .chip b { font-size: 18px; }
+  }
+
+  /* product links, earlier projects, experience */
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .mini-head { margin-top: 80px; padding-top: 48px; border-top: 1px solid var(--line); }
+  .minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .mini { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .mini h3 { font-size: 18px; font-weight: 600; }
+  .mini p { color: var(--muted); font-size: 15.5px; }
+  .mini .tags { margin-top: auto; }
+  .more { font-family: var(--display); font-weight: 600; font-size: 14.5px; color: var(--accent); text-decoration: none; }
+  .xp { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; border-top: 2px solid var(--ink); }
+  .xp li { list-style: none; padding: 22px 0 26px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .xp .label { color: var(--accent); margin: 0; }
+  .xp h3 { font-size: 21px; font-weight: 600; }
+  .xp p:not(.label) { color: var(--muted); }
+  #dashboards .tools { margin-top: 56px; }
+  .closing ol a { color: inherit; }
+  @media (max-width: 900px) { .minis, .xp { grid-template-columns: minmax(0, 1fr); } }
+  .dash-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: center; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow); transition: transform .15s; }
+  .dash-card:hover { transform: translateY(-2px); }
+  .dash-card h2 { font-size: clamp(24px, 2.8vw, 32px); font-weight: 700; margin-top: 10px; }
+  .dash-card p:not(.eyebrow) { color: var(--muted); margin: 14px 0 24px; }
+  .dash-pic img { display: block; width: 100%; height: auto; }
+  .back { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; }
+  @media (max-width: 900px) { .dash-card { grid-template-columns: minmax(0, 1fr); padding: 24px; } }
+</style>
+
+</head>
+<body>
+<header class="bar">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2" y="11" width="3" height="7" rx="1" fill="#FFFFFF" opacity=".6"/><rect x="6.5" y="7" width="3" height="11" rx="1" fill="#FFFFFF" opacity=".6"/><rect x="11" y="9" width="3" height="9" rx="1" fill="#FFFFFF" opacity=".6"/><rect x="15.5" y="3" width="3" height="15" rx="1" fill="#F0B25C"/></svg></span>
+      Inesa S.
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html#products">Products</a>
+      <a href="dashboards.html" aria-current="page" style="color:var(--ink)">Dashboards</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="block" style="padding-top:48px" id="dashboards" aria-labelledby="work-title">
+    <div class="inner">
+      <p><a class="back" href="index.html">← Back to portfolio</a></p>
+      <div class="section-head" style="margin-top:28px">
+        <p class="eyebrow">Dashboards &amp; reporting</p>
+        <h2 id="work-title">Two dashboards, two business questions</h2>
+        <p>Both built on realistic sample data, the way I would for a client: from the question, to clean data, to a page a manager can read in a minute.</p>
+      </div>
+      <article class="case" id="casino">
+        <div class="case-text">
+          <div>
+            <p class="eyebrow">iGaming · Campaign ROI</p>
+            <h3>Casino bonus campaign performance</h3>
+          </div>
+          <p class="brief">A promotions team runs bonus campaigns across 8 partner casinos and needs to know which ones earn back their cost.</p>
+          <div>
+            <p class="label">Questions it answers</p>
+            <ul class="qs">
+              <li>Are bonuses paying back every month?</li>
+              <li>Which bonus types bring the best return?</li>
+              <li>Which partners deserve more budget?</li>
+            </ul>
+          </div>
+          <div class="results">
+            <div class="result good"><b>92%</b><span>ROI on tournaments</span></div>
+            <div class="result"><b>18%</b><span>ROI on free chips</span></div>
+            <div class="result good"><b>6 of 6</b><span>months GGR beat bonus cost</span></div>
+          </div>
+          <ul class="tags" aria-label="Metrics used"><li>GGR</li><li>Bonus cost</li><li>ROI</li><li>Take-up rate</li><li>30-day retention</li></ul>
+          <p class="note">94 campaigns · May – Oct 2026 · sample data</p>
+        </div>
+        <div class="viewer" data-viewer>
+          <button class="stage" type="button" aria-label="Open this page larger">
+            <span class="frame" style="display:block">
+              <span class="frame-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-cap-file>Overview</span></span>
+              <img alt="" src="assets/dashboards/casino-overview.jpg">
+            </span>
+          </button>
+          <div class="caption"><b data-cap-title>Overview</b><span data-cap-text>KPIs, monthly trend, ROI by bonus type and partner leaderboard</span></div>
+          <div class="thumbs" role="group" aria-label="Pages of this dashboard">
+            <button type="button" aria-current="true" data-title="Overview" data-text="KPIs, monthly trend, ROI by bonus type and partner leaderboard"><img alt="" src="assets/dashboards/casino-overview.jpg"><small>Overview</small></button>
+            <button type="button" aria-current="false" data-title="Monthly payback" data-text="GGR vs bonus cost by month, with campaign ROI"><img alt="" src="assets/dashboards/casino-payback.jpg"><small>Monthly payback</small></button>
+            <button type="button" aria-current="false" data-title="Bonus types" data-text="ROI, take-up rate and 30-day retention by campaign type"><img alt="" src="assets/dashboards/casino-types.jpg"><small>Bonus types</small></button>
+            <button type="button" aria-current="false" data-title="Partners" data-text="ROI vs retention per partner casino, with a leaderboard"><img alt="" src="assets/dashboards/casino-partners.jpg"><small>Partners</small></button>
+          </div>
+        </div>
+      </article>
+      <article class="case" id="ecommerce">
+        <div class="case-text">
+          <div>
+            <p class="eyebrow">E-commerce · Sales &amp; marketing</p>
+            <h3>Online store sales performance</h3>
+          </div>
+          <p class="brief">An online store with 5 marketing channels and 5 product categories wants to grow revenue without losing margin.</p>
+          <div>
+            <p class="label">Questions it answers</p>
+            <ul class="qs">
+              <li>Is revenue growth also profitable?</li>
+              <li>Which channels bring buyers?</li>
+              <li>Which categories actually make money?</li>
+            </ul>
+          </div>
+          <div class="results">
+            <div class="result good"><b>5.1%</b><span>email conversion vs 1.7% social</span></div>
+            <div class="result good"><b>54%</b><span>margin on Beauty</span></div>
+            <div class="result"><b>+69%</b><span>monthly revenue, Jan to Oct</span></div>
+          </div>
+          <ul class="tags" aria-label="Metrics used"><li>Revenue</li><li>Gross margin</li><li>AOV</li><li>Conversion rate</li><li>Return rate</li></ul>
+          <p class="note">250 data rows · Jan – Oct 2026 · sample data</p>
+        </div>
+        <div class="viewer" data-viewer>
+          <button class="stage" type="button" aria-label="Open this page larger">
+            <span class="frame" style="display:block">
+              <span class="frame-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-cap-file>Overview</span></span>
+              <img alt="" src="assets/dashboards/shop-overview.jpg">
+            </span>
+          </button>
+          <div class="caption"><b data-cap-title>Overview</b><span data-cap-text>Revenue, orders, AOV, conversion and margin in one view</span></div>
+          <div class="thumbs" role="group" aria-label="Pages of this dashboard">
+            <button type="button" aria-current="true" data-title="Overview" data-text="Revenue, orders, AOV, conversion and margin in one view"><img alt="" src="assets/dashboards/shop-overview.jpg"><small>Overview</small></button>
+            <button type="button" aria-current="false" data-title="Profit trend" data-text="Monthly revenue and gross profit, with margin"><img alt="" src="assets/dashboards/shop-profit.jpg"><small>Profit trend</small></button>
+            <button type="button" aria-current="false" data-title="Channels" data-text="Conversion rate, orders and new customers by channel"><img alt="" src="assets/dashboards/shop-channels.jpg"><small>Channels</small></button>
+            <button type="button" aria-current="false" data-title="Categories" data-text="Revenue, margin and return rate by product category"><img alt="" src="assets/dashboards/shop-categories.jpg"><small>Categories</small></button>
+          </div>
+        </div>
+      </article>
+      <ul class="tools" aria-label="Dashboard tools"><li>Google Sheets</li><li>Looker Studio</li><li>Microsoft Excel</li><li>SQL</li><li>Python</li></ul>
+    </div>
+  </section>
+</main>
+
+<section class="closing" aria-labelledby="closing-title">
+  <div class="inner">
+    <div>
+      <h2 id="closing-title">Have numbers you can't read at a glance?</h2>
+      <p>Send me a message on Fiverr with a short description of your data and what you want to decide.</p>
+    </div>
+    <ol>
+      <li>Tell me your goal and where the data lives</li>
+      <li>I suggest the right dashboard and package</li>
+      <li>You get a clear dashboard in 3–7 days</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <span><a href="index.html">Inesa S.</a> · Dashboards &amp; reporting</span>
+    <span>Dashboards shown use sample data.</span>
+  </div>
+</footer>
+
+<div class="lightbox" hidden>
+  <button type="button">Close</button>
+  <img alt="Enlarged screen" src="">
+</div>
+
+<script>
+  const box = document.querySelector('.lightbox');
+  const boxImg = box.querySelector('img');
+  const closeBox = () => { box.hidden = true; boxImg.removeAttribute('src'); };
+  box.addEventListener('click', closeBox);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) closeBox(); });
+
+  document.querySelectorAll('[data-viewer]').forEach((viewer) => {
+    const stageImg = viewer.querySelector('.stage img');
+    const file = viewer.querySelector('[data-cap-file]');
+    const title = viewer.querySelector('[data-cap-title]');
+    const text = viewer.querySelector('[data-cap-text]');
+    const thumbs = viewer.querySelectorAll('.thumbs button');
+    thumbs.forEach((btn) => btn.addEventListener('click', () => {
+      thumbs.forEach((b) => b.setAttribute('aria-current', 'false'));
+      btn.setAttribute('aria-current', 'true');
+      stageImg.src = btn.querySelector('img').src;
+      title.textContent = btn.dataset.title;
+      file.textContent = btn.dataset.title;
+      text.textContent = btn.dataset.text;
+    }));
+    viewer.querySelector('.stage').addEventListener('click', () => {
+      boxImg.src = stageImg.src;
+      box.hidden = false;
+      box.querySelector('button').focus();
+    });
+  });
+</script>
+
+</body>
+</html>
